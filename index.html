@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moon Phase Today | Current Lunar Phase &amp; Calendar</title>
+  <meta name="description" content="See today's moon phase, lunar calendar, and moon sign. Track new moons, full moons and all phases with our free moon tracker.">
+  <link rel="canonical" href="https://lidfetro.github.io/moon-phase-today/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lidfetro.github.io/moon-phase-today/">
+  <meta property="og:title" content="Moon Phase Today | Current Lunar Phase &amp; Calendar">
+  <meta property="og:description" content="See today's moon phase, lunar calendar, and moon sign. Track new moons, full moons and all phases with our free moon tracker.">
+  <meta property="og:site_name" content="Moon Phase Today">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Moon Phase Today | Current Lunar Phase &amp; Calendar">
+  <meta name="twitter:description" content="See today's moon phase, lunar calendar, and moon sign. Track new moons, full moons and all phases with our free moon tracker.">
+
+  <!-- Schema.org WebApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Moon Phase Today",
+    "url": "https://lidfetro.github.io/moon-phase-today/",
+    "description": "See today's moon phase, lunar calendar, and moon sign. Track new moons, full moons and all phases with our free moon tracker.",
+    "applicationCategory": "LifestyleApplication",
+    "operatingSystem": "All",
+    "author": {
+      "@type": "Organization",
+      "name": "Stellyra",
+      "url": "https://stellyra.com"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <!-- FAQPage Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What moon phase is it today?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You can see today's exact moon phase at the top of this page. Our calculator uses a precise astronomical algorithm based on the synodic period of 29.53 days to determine the current lunar phase in real time."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does the moon affect zodiac signs?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The moon moves through each zodiac sign roughly every 2-3 days, influencing emotions, intuition, and energy for all signs. Full moons amplify the traits of the sign they fall in, while new moons offer fresh starts. Explore the full moon calendar at stellyra.com/en/moon-calendar for dates and sign meanings."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is a new moon good for?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The new moon is ideal for setting intentions, starting new projects, planting seeds (literally and metaphorically), and beginning fresh chapters. It's a time of inward energy, clarity, and renewal. Rituals performed at the new moon are believed to grow with the waxing light."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long is a lunar cycle?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "One complete lunar cycle (from new moon to new moon) takes approximately 29.53 days — this is called the synodic period. The moon passes through all 8 phases during this time: New Moon, Waxing Crescent, First Quarter, Waxing Gibbous, Full Moon, Waning Gibbous, Third Quarter, and Waning Crescent."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What should I do during a full moon?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The full moon is a time for culmination, release, gratitude, and heightened intuition. It's powerful for meditation, releasing what no longer serves you, charging crystals, and celebrating progress. Check your daily horoscope at stellyra.com/en/horoscope to see how the full moon affects your sign specifically."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0a0a1a;
+      --bg2: #0f0f24;
+      --accent: #7c3aed;
+      --accent-light: #9d5fff;
+      --gold: #c8a96e;
+      --gold-light: #e0c88a;
+      --text: #e8e8f0;
+      --text-muted: #8888aa;
+      --card-bg: rgba(255,255,255,0.04);
+      --card-border: rgba(255,255,255,0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Star background ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-image:
+        radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,0.9) 0%, transparent 100%),
+        radial-gradient(1px 1px at 25% 40%, rgba(255,255,255,0.7) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 40% 8%, rgba(255,255,255,0.8) 0%, transparent 100%),
+        radial-gradient(1px 1px at 55% 25%, rgba(255,255,255,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 70% 55%, rgba(255,255,255,0.9) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 82% 12%, rgba(255,255,255,0.7) 0%, transparent 100%),
+        radial-gradient(1px 1px at 93% 35%, rgba(255,255,255,0.8) 0%, transparent 100%),
+        radial-gradient(1px 1px at 5% 70%, rgba(255,255,255,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 18% 88%, rgba(255,255,255,0.7) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 33% 65%, rgba(255,255,255,0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 47% 80%, rgba(255,255,255,0.8) 0%, transparent 100%),
+        radial-gradient(1px 1px at 60% 72%, rgba(255,255,255,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 75% 90%, rgba(255,255,255,0.9) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 88% 68%, rgba(255,255,255,0.7) 0%, transparent 100%),
+        radial-gradient(1px 1px at 96% 82%, rgba(255,255,255,0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 13% 52%, rgba(255,255,255,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 28% 20%, rgba(255,255,255,0.8) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 50% 45%, rgba(255,255,255,0.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 65% 30%, rgba(255,255,255,0.7) 0%, transparent 100%),
+        radial-gradient(1px 1px at 78% 77%, rgba(255,255,255,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 3% 32%, rgba(200,169,110,0.6) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 91% 50%, rgba(200,169,110,0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 37% 92%, rgba(200,169,110,0.4) 0%, transparent 100%);
+      pointer-events: none;
+    }
+
+    /* ── Layout ── */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* ── Header ── */
+    header {
+      text-align: center;
+      padding: 3rem 1rem 2rem;
+    }
+
+    header .eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+
+    header h1 {
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 700;
+      background: linear-gradient(135deg, #fff 0%, var(--gold-light) 60%, var(--accent-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+
+    header p.subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 1.25rem;
+      padding: 2rem;
+      backdrop-filter: blur(8px);
+    }
+
+    /* ── Moon Hero ── */
+    .moon-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+      padding: 2.5rem 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .moon-hero {
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 3rem;
+      }
+    }
+
+    /* ── Moon Visual ── */
+    .moon-wrapper {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .moon-glow {
+      position: absolute;
+      inset: -20px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200,169,110,0.15) 0%, transparent 70%);
+      animation: pulse 4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.6; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.05); }
+    }
+
+    .moon-visual {
+      position: relative;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 38%, #f5e9c8, #d4b870 40%, #a07830 75%, #6b4f1a 100%);
+      box-shadow:
+        inset -8px -8px 20px rgba(0,0,0,0.3),
+        inset 4px 4px 12px rgba(255,255,255,0.15),
+        0 0 40px rgba(200,169,110,0.25);
+      overflow: hidden;
+    }
+
+    /* Crater texture */
+    .moon-visual::before {
+      content: '';
+      position: absolute;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,0,0,0.15) 0%, transparent 70%);
+      top: 30px; left: 45px;
+    }
+    .moon-visual::after {
+      content: '';
+      position: absolute;
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,0,0,0.12) 0%, transparent 70%);
+      top: 100px; left: 110px;
+    }
+
+    .moon-shadow {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: var(--bg);
+      transition: all 0.3s;
+    }
+
+    /* ── Moon Stats ── */
+    .moon-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      text-align: left;
+      min-width: 200px;
+    }
+
+    .moon-phase-name {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1.1;
+    }
+
+    .moon-emoji-large {
+      font-size: 2.2rem;
+      line-height: 1;
+    }
+
+    .stat-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .stat-value {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .illumination-bar {
+      width: 100%;
+      height: 6px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-top: 0.25rem;
+    }
+
+    .illumination-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      border-radius: 3px;
+      transition: width 0.5s ease;
+    }
+
+    /* ── Phase Description ── */
+    .phase-description {
+      margin-bottom: 1.5rem;
+    }
+
+    .phase-description p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    /* ── Section titles ── */
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 1.25rem;
+    }
+
+    .section-title span {
+      color: var(--gold);
+    }
+
+    /* ── Calendar ── */
+    .calendar-section {
+      margin-bottom: 1.5rem;
+    }
+
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .cal-month-name {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--gold-light);
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+
+    .cal-day-header {
+      text-align: center;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 0.3rem 0;
+    }
+
+    .cal-day {
+      aspect-ratio: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid transparent;
+      font-size: 0.7rem;
+      gap: 1px;
+      cursor: default;
+      transition: background 0.2s;
+    }
+
+    .cal-day:hover {
+      background: rgba(255,255,255,0.07);
+    }
+
+    .cal-day.today {
+      border-color: var(--gold);
+      background: rgba(200,169,110,0.1);
+    }
+
+    .cal-day.empty {
+      background: transparent;
+      border-color: transparent;
+    }
+
+    .cal-day-num {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      line-height: 1;
+    }
+
+    .cal-day.today .cal-day-num {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .cal-moon-emoji {
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    /* ── Phases explained ── */
+    .phases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .phase-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 1rem;
+      padding: 1.25rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .phase-card:hover {
+      border-color: rgba(200,169,110,0.3);
+      transform: translateY(-2px);
+    }
+
+    .phase-card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .phase-card-emoji {
+      font-size: 1.5rem;
+    }
+
+    .phase-card-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .phase-card-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* ── CTA ── */
+    .cta-section {
+      text-align: center;
+      padding: 2.5rem 2rem;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, rgba(124,58,237,0.12), rgba(200,169,110,0.08));
+    }
+
+    .cta-section h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    .cta-section p {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .cta-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.7rem 1.4rem;
+      border-radius: 2rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(124,58,237,0.35);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 6px 28px rgba(124,58,237,0.5);
+    }
+
+    .btn-secondary {
+      background: rgba(200,169,110,0.12);
+      color: var(--gold-light);
+      border: 1px solid rgba(200,169,110,0.3);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(200,169,110,0.2);
+    }
+
+    /* ── FAQ ── */
+    .faq-section {
+      margin-bottom: 1.5rem;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--card-border);
+      padding: 1.1rem 0;
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+
+    .faq-q {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+
+    .faq-a {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .faq-a a {
+      color: var(--gold);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(200,169,110,0.3);
+    }
+
+    .faq-a a:hover {
+      color: var(--gold-light);
+      border-bottom-color: var(--gold);
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 2rem 1rem 3rem;
+      border-top: 1px solid var(--card-border);
+      margin-top: 1rem;
+    }
+
+    footer .built-by {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    footer .built-by a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    footer .built-by a:hover {
+      color: var(--gold-light);
+    }
+
+    footer .brand-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem 1rem;
+    }
+
+    footer .brand-links a {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    footer .brand-links a:hover {
+      color: var(--gold-light);
+    }
+
+    footer .brand-links .sep {
+      color: rgba(255,255,255,0.12);
+      font-size: 0.7rem;
+      align-self: center;
+    }
+
+    /* ── Spacer ── */
+    .spacer { margin-bottom: 1.5rem; }
+
+    /* ── Next phases row ── */
+    .next-phases {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .next-phase-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--card-border);
+      border-radius: 0.75rem;
+      padding: 0.9rem 1rem;
+      text-align: center;
+    }
+
+    .next-phase-card .npc-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .next-phase-card .npc-emoji {
+      font-size: 1.4rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .next-phase-card .npc-date {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .next-phase-card .npc-days {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 0.1rem;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Header -->
+  <header>
+    <p class="eyebrow">Free Lunar Tracker</p>
+    <h1>Moon Phase Today</h1>
+    <p class="subtitle">Current lunar phase, illumination, and monthly calendar — updated in real time using astronomical calculations.</p>
+  </header>
+
+  <!-- Moon Hero Card -->
+  <div class="card moon-hero spacer" id="moonHero">
+    <div class="moon-wrapper">
+      <div class="moon-glow"></div>
+      <div class="moon-visual" id="moonVisual">
+        <div class="moon-shadow" id="moonShadow"></div>
+      </div>
+    </div>
+    <div class="moon-stats">
+      <div>
+        <div class="moon-emoji-large" id="moonEmoji">🌕</div>
+        <div class="moon-phase-name" id="moonPhaseName">Full Moon</div>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Illumination</span>
+        <span class="stat-value" id="moonIllumination">100%</span>
+        <div class="illumination-bar">
+          <div class="illumination-fill" id="illumFill" style="width:100%"></div>
+        </div>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Moon Age</span>
+        <span class="stat-value" id="moonAge">14.8 days</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Today's Date</span>
+        <span class="stat-value" id="todayDate">—</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Next Full / New Moon -->
+  <div class="next-phases spacer">
+    <div class="next-phase-card">
+      <div class="npc-label">Next Full Moon</div>
+      <div class="npc-emoji">🌕</div>
+      <div class="npc-date" id="nextFullDate">—</div>
+      <div class="npc-days" id="nextFullDays">—</div>
+    </div>
+    <div class="next-phase-card">
+      <div class="npc-label">Next New Moon</div>
+      <div class="npc-emoji">🌑</div>
+      <div class="npc-date" id="nextNewDate">—</div>
+      <div class="npc-days" id="nextNewDays">—</div>
+    </div>
+  </div>
+
+  <!-- Phase Description -->
+  <div class="card phase-description spacer">
+    <h2 class="section-title">About This <span id="phaseNameInline">Phase</span></h2>
+    <p id="phaseDescText">Loading lunar data...</p>
+  </div>
+
+  <!-- Monthly Calendar -->
+  <div class="card calendar-section spacer">
+    <div class="cal-header">
+      <h2 class="section-title" style="margin-bottom:0">Lunar Calendar — <span id="calMonthYear" style="color:var(--gold)">—</span></h2>
+    </div>
+    <div class="cal-grid" id="calGrid"></div>
+  </div>
+
+  <!-- Phases Explained -->
+  <h2 class="section-title spacer" style="padding: 0 0.25rem">Moon Phases <span>Explained</span></h2>
+  <div class="phases-grid spacer">
+    <div class="phase-card">
+      <div class="phase-card-header">
+        <span class="phase-card-emoji">🌑</span>
+        <span class="phase-card-name">New Moon</span>
+      </div>
+      <p class="phase-card-desc">The moon is invisible, aligned with the Sun. A powerful time for setting intentions, new beginnings, and planting seeds of desire. Rest and turn inward.</p>
+    </div>
+    <div class="phase-card">
+      <div class="phase-card-header">
+        <span class="phase-card-emoji">🌒</span>
+        <span class="phase-card-name">Waxing Crescent</span>
+      </div>
+      <p class="phase-card-desc">A sliver of light emerges. Energy builds. This is the phase of courage, commitment, and taking the first steps toward the intentions set at the new moon.</p>
+    </div>
+    <div class="phase-card">
+      <div class="phase-card-header">
+        <span class="phase-card-emoji">🌓</span>
+        <span class="phase-card-name">First Quarter</span>
+      </div>
+      <p class="phase-card-desc">Half the moon is lit. You may face challenges and decision points. Push through resistance with determination. Action and willpower are your allies now.</p>
+    </div>
+    <div class="phase-card">
+      <div class="phase-card-header">
+        <span class="phase-card-emoji">🌔</span>
+        <span class="phase-card-name">Waxing Gibbous</span>
+      </div>
+      <p class="phase-card-desc">The moon swells with light. Refine and adjust your plans. A phase of growth, enthusiasm, and building momentum as the full moon nears.</p>
+    </div>
+    <div class="phase-card">
+      <div class="phase-card-header">
+        <span class="phase-card-emoji">🌕</span>
+        <span class="phase-card-name">Full Moon</span>
+      </div>
+      <p class="phase-card-desc">Peak illumination. Emotions run high, insights peak, and energy is magnified. A time for culmination, gratitude, release, and powerful ritual work.</p>
+    </div>
+    <div class="phase-card">
+      <div class="phase-card-header">
+        <span class="phase-card-emoji">🌖</span>
+        <span class="phase-card-name">Waning Gibbous</span>
+      </div>
+      <p class="phase-card-desc">The light begins to recede. Share your wisdom, be generous, and begin releasing what has been revealed. A time of gratitude and giving back.</p>
+    </div>
+    <div class="phase-card">
+      <div class="phase-card-header">
+        <span class="phase-card-emoji">🌗</span>
+        <span class="phase-card-name">Third Quarter</span>
+      </div>
+      <p class="phase-card-desc">Half dark, half light. Let go of what no longer serves you. Break habits, forgive, clear clutter, and make space for the coming new cycle.</p>
+    </div>
+    <div class="phase-card">
+      <div class="phase-card-header">
+        <span class="phase-card-emoji">🌘</span>
+        <span class="phase-card-name">Waning Crescent</span>
+      </div>
+      <p class="phase-card-desc">The final sliver fades. Rest deeply, reflect, and surrender. This is the cosmic exhale — a time for healing, meditation, and preparing for renewal.</p>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="card cta-section spacer">
+    <h2>Explore Lunar Astrology</h2>
+    <p>Discover how each moon phase affects your zodiac sign — daily insights, full moon dates, and personalized lunar guidance.</p>
+    <div class="cta-buttons">
+      <a href="https://stellyra.com/en/moon-calendar" class="btn btn-primary" rel="noopener">Full Moon Calendar</a>
+      <a href="https://stellyra.com/en/horoscope" class="btn btn-secondary" rel="noopener">Daily Horoscope</a>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="card faq-section spacer">
+    <h2 class="section-title">Frequently Asked <span>Questions</span></h2>
+
+    <div class="faq-item">
+      <p class="faq-q">What moon phase is it today?</p>
+      <p class="faq-a">Today's moon phase is shown at the top of this page and updated in real time. Our calculator uses a precise astronomical algorithm based on the 29.53-day synodic period, anchored to a verified new moon reference date, to give you the accurate current phase and illumination percentage.</p>
+    </div>
+
+    <div class="faq-item">
+      <p class="faq-q">How does the moon affect zodiac signs?</p>
+      <p class="faq-a">The moon moves through each zodiac sign roughly every 2–3 days, colouring emotions and intuition. Full moons amplify the traits of whichever sign they fall in, while new moons in each sign offer fresh starts in that sign's domain. See every upcoming lunar event on the <a href="https://stellyra.com/en/moon-calendar" rel="noopener">full moon calendar</a>.</p>
+    </div>
+
+    <div class="faq-item">
+      <p class="faq-q">What is a new moon good for?</p>
+      <p class="faq-a">The new moon is the ideal time to set intentions, begin new projects, start healthy habits, and open yourself to fresh possibilities. Because the sky is dark, energy is directed inward — perfect for journalling, vision boards, and quiet rituals that plant seeds for the coming cycle.</p>
+    </div>
+
+    <div class="faq-item">
+      <p class="faq-q">How long is a lunar cycle?</p>
+      <p class="faq-a">One complete lunar cycle — from new moon back to new moon — takes approximately 29.53 days (the synodic period). During this time the moon passes through all eight phases: New Moon, Waxing Crescent, First Quarter, Waxing Gibbous, Full Moon, Waning Gibbous, Third Quarter, and Waning Crescent.</p>
+    </div>
+
+    <div class="faq-item">
+      <p class="faq-q">What should I do during a full moon?</p>
+      <p class="faq-a">The full moon is ideal for meditation, releasing limiting beliefs, charging crystals, holding gratitude ceremonies, and celebrating progress. Because emotions peak, it's wise to slow down and reflect rather than make impulsive decisions. Check your <a href="https://stellyra.com/en/horoscope" rel="noopener">daily horoscope</a> to see how the full moon specifically affects your sign.</p>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <p class="built-by">A free tool by <a href="https://stellyra.com" rel="noopener">Stellyra</a> — Lunar Astrology for Everyone</p>
+    <div class="brand-links">
+      <a href="https://stellyra.com/br" rel="noopener">LunaOra (BR)</a>
+      <span class="sep">|</span>
+      <a href="https://stellyra.com/tr" rel="noopener">Falcim (TR)</a>
+      <span class="sep">|</span>
+      <a href="https://stellyra.com/es" rel="noopener">AstroAlma (ES)</a>
+      <span class="sep">|</span>
+      <a href="https://stellyra.com/de" rel="noopener">MondSeele (DE)</a>
+      <span class="sep">|</span>
+      <a href="https://stellyra.com/en" rel="noopener">CosmicSelf (EN)</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  // ── Astronomical constants ──────────────────────────────────────────────
+  var SYNODIC = 29.53058770576; // days
+  // Reference new moon: 2000-01-06 18:14 UTC  (JD 2451550.259)
+  var REF_JD = 2451550.259;
+
+  function dateToJD(date) {
+    return date.getTime() / 86400000 + 2440587.5;
+  }
+
+  function moonAge(date) {
+    var jd = dateToJD(date);
+    var age = (jd - REF_JD) % SYNODIC;
+    if (age < 0) age += SYNODIC;
+    return age;
+  }
+
+  // Illumination: approximation based on phase angle
+  function illumination(age) {
+    var angle = (age / SYNODIC) * 2 * Math.PI;
+    return (1 - Math.cos(angle)) / 2; // 0..1
+  }
+
+  // Phase name from moon age
+  var PHASES = [
+    { name: 'New Moon',        emoji: '🌑', min: 0,     max: 1.85  },
+    { name: 'Waxing Crescent', emoji: '🌒', min: 1.85,  max: 7.38  },
+    { name: 'First Quarter',   emoji: '🌓', min: 7.38,  max: 9.22  },
+    { name: 'Waxing Gibbous',  emoji: '🌔', min: 9.22,  max: 14.77 },
+    { name: 'Full Moon',       emoji: '🌕', min: 14.77, max: 16.61 },
+    { name: 'Waning Gibbous',  emoji: '🌖', min: 16.61, max: 22.15 },
+    { name: 'Third Quarter',   emoji: '🌗', min: 22.15, max: 23.99 },
+    { name: 'Waning Crescent', emoji: '🌘', min: 23.99, max: 29.53 }
+  ];
+
+  var PHASE_DESCS = {
+    'New Moon': 'The new moon is invisible — the Moon sits between Earth and Sun, with its dark side facing us. Spiritually this is the most potent moment for setting intentions, starting new chapters, and planting the seeds you wish to grow over the coming month. Rest, reflect, and dream boldly.',
+    'Waxing Crescent': 'A delicate crescent emerges after sunset. The cycle is gaining momentum and light. This is a phase of determination — take those first concrete steps toward your new moon wishes. Courage and optimism are your guides as energy rises.',
+    'First Quarter': 'The moon is exactly half illuminated, midway between new and full. You may encounter challenges that test your commitment. This is not a time to retreat; push through obstacles with clear focus and decisive action. Growth requires resistance.',
+    'Waxing Gibbous': 'The moon is almost full, swelling with light and magnetic energy. Refine your plans, make adjustments, and build momentum. Progress is visible now. Stay patient — the fullness and your rewards are nearly here.',
+    'Full Moon': 'The moon is fully illuminated, opposite the Sun. Emotions are heightened, intuition is razor-sharp, and the energy of manifestation peaks. Whatever was planted at the new moon is now revealed in full light. Celebrate, release, and honour your journey.',
+    'Waning Gibbous': 'After the full moon\'s peak, light slowly recedes. This is the phase of sharing wisdom and gratitude — give back what you have received. Begin consciously releasing attachments and expressing thanks for lessons learned.',
+    'Third Quarter': 'Half the moon has returned to shadow. A powerful clearing phase: forgive, declutter, break patterns, and shed what no longer serves your growth. Make space — physically, emotionally, mentally — for the rebirth that approaches.',
+    'Waning Crescent': 'Only a thin sliver remains before darkness. Surrender, rest, and retreat into stillness. This balsamic moon asks you to let go completely, trust the process, and prepare for the new cycle with a quiet, receptive heart.'
+  };
+
+  function getPhase(age) {
+    for (var i = 0; i < PHASES.length; i++) {
+      if (age >= PHASES[i].min && age < PHASES[i].max) return PHASES[i];
+    }
+    return PHASES[0];
+  }
+
+  // ── Next full / new moon after a given date ─────────────────────────────
+  function nextPhaseDate(fromDate, targetAge) {
+    // targetAge: 0 = new moon, ~14.77 = full moon
+    var age = moonAge(fromDate);
+    var daysUntil = targetAge - age;
+    if (daysUntil <= 0.5) daysUntil += SYNODIC;
+    var ms = fromDate.getTime() + daysUntil * 86400000;
+    return new Date(ms);
+  }
+
+  // ── Shadow CSS for moon visual ──────────────────────────────────────────
+  function applyMoonShadow(age, illumFrac) {
+    var shadow = document.getElementById('moonShadow');
+    if (!shadow) return;
+
+    // Waxing (0..14.77): shadow on LEFT, waning (14.77..29.53): shadow on RIGHT
+    var waxing = age < SYNODIC / 2;
+    var progress = illumFrac; // 0 = new (all dark) → 1 = full (no shadow) → 0 = new
+
+    if (age < 0.3 || age > 29.2) {
+      // New moon — nearly fully dark
+      shadow.style.cssText = 'position:absolute;inset:0;border-radius:50%;background:' + 'rgba(10,10,26,0.97);';
+      return;
+    }
+
+    // For waxing: illuminated right side, shadow covers left
+    // For waning: illuminated left side, shadow covers right
+    // We simulate with a clipped semi-ellipse overlay
+
+    // illumFrac: 0→1 (new→full), then 1→0 (full→new)
+    // Overlap: at 0% illum the shadow covers the whole disk;
+    //          at 50% illum it's a straight line (half); at 100% no shadow.
+    // We use box-shadow trick: place shadow as a scaled circle offset
+
+    var r = 90; // radius px
+    // How wide is the terminator ellipse x-radius (0=full shadow, r=half, 2r=full light)
+    var ex = Math.abs(2 * progress - 1) * r; // collapses to 0 at 50%
+
+    var leftCover, rightCover;
+    if (waxing) {
+      // Right half lit, left half in shadow
+      if (progress <= 0.5) {
+        // Less than half lit: shadow fills left + part of right
+        // Shadow = left semicircle + ellipse on right
+        leftCover = true;
+        rightCover = false;
+      } else {
+        // More than half lit: only a crescent of shadow remains on left
+        leftCover = false;
+        rightCover = false;
+      }
+    }
+
+    // Use CSS clip-path + a gradient overlay to fake the shadow
+    // Simplest robust approach: layered box-shadow + clip-path on the shadow div
+
+    var termX = progress; // 0..1: position of terminator, 0=left edge, 1=right edge
+    if (waxing) {
+      // Lit fraction grows from right inward
+      // Shadow covers 0 → (1-progress) of width from left
+      shadow.style.cssText = [
+        'position:absolute;inset:0;border-radius:50%;overflow:hidden;',
+        'background:transparent;'
+      ].join('');
+
+      // Use a pseudo approach: single div with clip path
+      // Left dark part: full width arc
+      // We'll do it with two overlapping elements via a generated bg
+      var darknessW = (1 - progress); // 0=full moon (no dark), 1=new moon (all dark)
+      var gradStop = (darknessW * 100).toFixed(1);
+
+      // For waxing crescent: shadow is on left, lit on right
+      // The terminator is a vertical ellipse
+      // Use a CSS gradient that approximates the ellipse terminator
+      var pct = (progress * 100).toFixed(1);
+      shadow.style.background = [
+        'radial-gradient(ellipse ' + (ex + 2).toFixed(0) + 'px ' + r + 'px at ' + pct + '% 50%,',
+        'transparent 0%, transparent 99%, rgba(10,10,26,0.97) 100%)',
+        ', linear-gradient(to right, rgba(10,10,26,0.97) 0%, rgba(10,10,26,0.97) ' + (darknessW * 100 - 5).toFixed(1) + '%, transparent 100%)'
+      ].join('');
+      shadow.style.inset = '0';
+      shadow.style.position = 'absolute';
+      shadow.style.borderRadius = '50%';
+
+    } else {
+      // Waning: shadow grows from right
+      var wProgress = 1 - progress; // 0=full moon, 1=new moon
+      var litW = progress;
+      var pct2 = (litW * 100).toFixed(1);
+      var ex2 = Math.abs(2 * progress - 1) * r;
+
+      shadow.style.background = [
+        'radial-gradient(ellipse ' + (ex2 + 2).toFixed(0) + 'px ' + r + 'px at ' + pct2 + '% 50%,',
+        'transparent 0%, transparent 99%, rgba(10,10,26,0.97) 100%)',
+        ', linear-gradient(to left, rgba(10,10,26,0.97) 0%, rgba(10,10,26,0.97) ' + (wProgress * 100 - 5).toFixed(1) + '%, transparent 100%)'
+      ].join('');
+      shadow.style.inset = '0';
+      shadow.style.position = 'absolute';
+      shadow.style.borderRadius = '50%';
+    }
+  }
+
+  // ── Calendar helpers ────────────────────────────────────────────────────
+  var MONTH_NAMES = ['January','February','March','April','May','June',
+                     'July','August','September','October','November','December'];
+  var DAY_NAMES   = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+  function phaseEmoji(age) {
+    return getPhase(age).emoji;
+  }
+
+  function buildCalendar(year, month, todayD) {
+    var grid = document.getElementById('calGrid');
+    var label = document.getElementById('calMonthYear');
+    if (!grid || !label) return;
+    label.textContent = MONTH_NAMES[month] + ' ' + year;
+
+    grid.innerHTML = '';
+    DAY_NAMES.forEach(function(d) {
+      var el = document.createElement('div');
+      el.className = 'cal-day-header';
+      el.textContent = d;
+      grid.appendChild(el);
+    });
+
+    var firstDay = new Date(year, month, 1).getDay();
+    var daysInMonth = new Date(year, month + 1, 0).getDate();
+
+    for (var i = 0; i < firstDay; i++) {
+      var blank = document.createElement('div');
+      blank.className = 'cal-day empty';
+      grid.appendChild(blank);
+    }
+
+    for (var d = 1; d <= daysInMonth; d++) {
+      var date = new Date(Date.UTC(year, month, d, 12, 0, 0));
+      var age = moonAge(date);
+      var emoji = phaseEmoji(age);
+
+      var cell = document.createElement('div');
+      cell.className = 'cal-day' + (d === todayD ? ' today' : '');
+
+      var num = document.createElement('div');
+      num.className = 'cal-day-num';
+      num.textContent = d;
+
+      var em = document.createElement('div');
+      em.className = 'cal-moon-emoji';
+      em.textContent = emoji;
+      em.title = getPhase(age).name;
+
+      cell.appendChild(em);
+      cell.appendChild(num);
+      grid.appendChild(cell);
+    }
+  }
+
+  // ── Format date ─────────────────────────────────────────────────────────
+  function fmtDate(d) {
+    return MONTH_NAMES[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear();
+  }
+
+  function daysFromNow(future, now) {
+    var diff = Math.round((future.getTime() - now.getTime()) / 86400000);
+    if (diff === 0) return 'Today';
+    if (diff === 1) return 'Tomorrow';
+    return 'In ' + diff + ' day' + (diff === 1 ? '' : 's');
+  }
+
+  // ── Main init ───────────────────────────────────────────────────────────
+  function init() {
+    var now = new Date();
+    var age = moonAge(now);
+    var illumFrac = illumination(age);
+    var illumPct = Math.round(illumFrac * 100);
+    var phase = getPhase(age);
+
+    // Moon phase name + emoji
+    document.getElementById('moonPhaseName').textContent = phase.name;
+    document.getElementById('moonEmoji').textContent = phase.emoji;
+    document.getElementById('phaseNameInline').textContent = phase.name;
+
+    // Illumination
+    document.getElementById('moonIllumination').textContent = illumPct + '%';
+    document.getElementById('illumFill').style.width = illumPct + '%';
+
+    // Moon age
+    document.getElementById('moonAge').textContent = age.toFixed(1) + ' days';
+
+    // Today date
+    document.getElementById('todayDate').textContent = fmtDate(now);
+
+    // Apply shadow
+    applyMoonShadow(age, illumFrac);
+
+    // Phase description
+    document.getElementById('phaseDescText').textContent = PHASE_DESCS[phase.name] || '';
+
+    // Next full moon (age ~14.77)
+    var nextFull = nextPhaseDate(now, 14.77);
+    document.getElementById('nextFullDate').textContent = fmtDate(nextFull);
+    document.getElementById('nextFullDays').textContent = daysFromNow(nextFull, now);
+
+    // Next new moon (age 0 → +SYNODIC)
+    var nextNew = nextPhaseDate(now, 0);
+    document.getElementById('nextNewDate').textContent = fmtDate(nextNew);
+    document.getElementById('nextNewDays').textContent = daysFromNow(nextNew, now);
+
+    // Calendar
+    buildCalendar(now.getFullYear(), now.getMonth(), now.getDate());
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+
+</body>
+</html>
